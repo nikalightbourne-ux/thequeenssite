@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wait for it...</title>
+
+    <style>
+        body {
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2em;
+}
+
+button {
+    width: 80%;
+    max-width: 250px;
+}
+        body {
+            background: linear-gradient(to right, #ff758c, #ffb199);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 120px;
+            color: white;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 3em;
+        }
+
+        button {
+            background: white;
+            color: #ff4d6d;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin: 10px;
+            position: relative;
+        }
+
+        #response {
+            margin-top: 30px;
+            font-size: 1.5em;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 3s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-500px); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            #response {
+                font-size: 1.2em;
+            }
+            button {
+                font-size: 14px;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 id="countdown">3</h1>
+
+<div id="mainContent" class="hidden">
+    <h1>you're really the goat</h1>
+    <p>am i cute, gorg and the goat??? </p>
+
+    <button onclick="yesClicked()">Yes </button>
+    <button id="noBtn" onmouseover="moveButton()">No </button>
+</div>
+
+<div id="response"></div>
+
+<script>
+let count = 3;
+
+let countdownEl = document.getElementById("countdown");
+let mainContent = document.getElementById("mainContent");
+
+let timer = setInterval(() => {
+    count--;
+    countdownEl.textContent = count;
+
+    if (count === 0) {
+        clearInterval(timer);
+        countdownEl.style.display = "none";
+        mainContent.classList.remove("hidden");
+    }
+}, 1000);
+
+function yesClicked() {
+    document.getElementById("response").innerHTML = "thank you, i like you more now";
+
+    for (let i = 0; i < 40; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "goats";
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+
+function moveButton() {
+    let btn = document.getElementById("noBtn");
+
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+
+    btn.style.position = "absolute";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
